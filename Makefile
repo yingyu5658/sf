@@ -1,6 +1,9 @@
 CC=gcc
-CFLAGS=-Wall -Wextra -Wpedantic -g
-LDFLAGS=-lncurses
+#CFLAGS=-Wall -Wextra -Wpedantic -g
+#LDFLAGS=-lncurses
+
+CFLAGS = -Wall -Wextra -Wpedantic -g -fsanitize=address
+LDFLAGS = -lncurses -fsanitize=address
 
 TARGET=sf
 
@@ -23,3 +26,4 @@ test: $(TARGET)
 
 clean:
 	rm -f $(OBJS) $(TARGET)
+	rm ./asan.log*
