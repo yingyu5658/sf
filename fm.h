@@ -1,6 +1,7 @@
 #ifndef SF_FM_H
 #define SF_FM_H
 
+#include <limits.h>
 #include <ncurses.h>
 
 #include "wm.h"
