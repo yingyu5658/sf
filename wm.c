@@ -4,6 +4,7 @@
 #include <string.h>
 
 #include "err.h"
+#include "log.h"
 #include "mem.h"
 
 window *wm_create_new_w(terminal *t, const char *name, int height, int width,
@@ -48,8 +49,9 @@ terminal *wm_init(void) {
 }
 
 int wm_fd_w_by_name(terminal *t, const char *name) {
+    log_write(LOG_INFO, "w_count = %d", t->w_count);
     for (int i = 0; i < t->w_count; i++) {
-        if (strcmp(t->windows[i]->name, name) == 0) continue;
+        if (strcmp(t->windows[i]->name, name) != 0) continue;
         return i;
     }
 
