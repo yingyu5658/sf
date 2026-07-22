@@ -10,7 +10,6 @@ typedef struct {
 	int is_dir;
 } file_item;
 
-static fm_info* fm_w_init(terminal* t);
 void fm_getdir(fm_info* f);
 fm_info* fm_init(terminal* t);
 
