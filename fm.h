@@ -12,5 +12,15 @@ typedef struct {
 
 void fm_getdir(fm_info* f);
 fm_info* fm_init(terminal* t);
+typedef struct {
+	file_item *items;
+	int count;
+	int cap;
+	int selected_idx;
+	window *fm_l, *fm_r;
+	char **cur_contents;
+	char **next_dir_contents;
+	char cwd[PATH_MAX];
+} fm_info;
 
 #endif /* SF_FM_H */
