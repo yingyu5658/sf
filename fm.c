@@ -41,7 +41,6 @@ static fm_info *fm_w_init(terminal *t)
 	f->fm_r->start_y = fm_starty;
 	f->fm_r->start_x = fm_r_startx;
 	f->fm_r->win = fm_r->win;
-	wborder(f->fm_l->win, ' ', ACS_VLINE, ' ', ' ', ' ', ' ', ' ', ' ');
 
 	return f;
 }
