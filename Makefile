@@ -1,9 +1,9 @@
 CC=gcc
-#CFLAGS=-Wall -Wextra -Wpedantic -g
-#LDFLAGS=-lncurses
+CFLAGS=-Wall -Wextra -Wpedantic -g
+LDFLAGS=-lncurses -lmagic
 
-CFLAGS = -Wall -Wextra -Wpedantic -g -fsanitize=address
-LDFLAGS = -lncurses -fsanitize=address
+#CFLAGS = -Wall -Wextra -Wpedantic -g -fsanitize=address
+#LDFLAGS = -lncurses -fsanitize=address
 
 TARGET=sf
 
