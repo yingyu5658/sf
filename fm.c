@@ -15,8 +15,8 @@ static fm_info *fm_w_init(terminal *t)
 	}
 
 	int fm_w = t->maxx / 2;
-	int fm_h = t->maxy - t->windows[i]->height;
-	int fm_starty = t->windows[i]->height - STAT_BAR_HEIGHT;
+	int fm_h = t->maxy - t->windows[i]->height - 1;
+	int fm_starty = t->windows[i]->height;
 
 	int fm_l_startx = 0;
 	int fm_r_startx = t->maxx / 2;
