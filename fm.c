@@ -42,6 +42,12 @@ static fm_info *fm_w_init(terminal *t)
 	f->fm_r->start_x = fm_r_startx;
 	f->fm_r->win = fm_r->win;
 
+	f->top = 0;
+	f->bottom = fm_h - 1;
+	log_write(LOG_INFO, "t->windows[i]->height = %d",
+		  t->windows[i]->height);
+	f->margin_bottom = 3;
+	f->needs_redraw = 1;
 	return f;
 }
 void fm_getdir(fm_info *f);
