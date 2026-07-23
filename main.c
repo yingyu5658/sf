@@ -90,9 +90,18 @@ int main(int argc, char **argv)
 			/* 	' ', ' ', ' '); */
 		}
 
-		for (i = 0; i < f->cur->count; i++) {
-			fm_draw_entries(f, i);
+		if (f->needs_redraw) {
+			wclear(f->fm_l->win);
+			i = 0;
+			for (int j = f->top; j < f->bottom; j++) {
+				fm_draw_entries(f, j, i);
+				i++;
+			}
+
+			f->needs_redraw = 0;
 		}
+
+		fm_draw_right_window(f);
 		wm_refresh_all(t);
 	}
 
