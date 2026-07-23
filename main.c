@@ -109,6 +109,5 @@ int main(int argc, char **argv)
 		fm_draw_right_window(f);
 		wm_refresh_all(t);
 	}
-
 	return 0;
 }
