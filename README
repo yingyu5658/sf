@@ -1,2 +1,15 @@
 Status & Files
 ==============
+
+
+DEPENDENCIES
+
+	* ncurses
+	* libmagic
+
+
+BUILD
+
+	$ make
+	$ make test
+	$ sudo make install
