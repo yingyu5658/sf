@@ -23,6 +23,10 @@
 
 int main(int argc, char **argv)
 {
+	if (argc > 1 &&
+	    (strcmp(argv[1], "--version") == 0 || strcmp(argv[1], "-v") == 0))
+		version();
+
 	int ch;
 	log_init();
 
