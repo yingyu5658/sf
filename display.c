@@ -31,6 +31,7 @@ terminal *ncurses_init()
 	start_color();
 	color_pair_init();
 	terminal *t = wm_init();
+	keypad(ROOT_WIN, TRUE);
 	return t;
 }
 

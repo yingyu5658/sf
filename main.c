@@ -35,8 +35,6 @@ int main(int argc, char **argv)
 
 	draw_stat_bar(t, s->sysver);
 
-	keypad(ROOT_WIN, TRUE);
-
 	/* int stat_w_h = t->maxy / 8 < 4 ? 4 : t->maxy / 8; */
 	int stat_w_h = 4;
 
