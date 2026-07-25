@@ -216,6 +216,7 @@ static void *fm_preview_file(fm_info *i)
 		mvwprintw(i->fm_r->win, 0, 0, "%s", type);
 	}
 
+	free(path);
 	free(type);
 }
 
