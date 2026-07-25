@@ -193,7 +193,7 @@ static char *fm_print_preview_content(window *w, const char *path)
 
 	int i = 0;
 	while (fgets(buf, PATH_MAX, fp) != NULL && i < w->height) {
-		mvwprintw(w->win, i, 0, buf);
+		mvwprintw(w->win, i, 0, "%s", buf);
 		i++;
 	}
 
