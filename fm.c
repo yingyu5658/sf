@@ -194,6 +194,8 @@ static char *fm_print_preview_content(window *w, const char *path)
 		mvwprintw(w->win, i, 0, buf);
 		i++;
 	}
+
+	free(buf);
 	return buf;
 }
 static void *fm_preview_file(fm_info *i)
