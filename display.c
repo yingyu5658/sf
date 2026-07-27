@@ -5,7 +5,6 @@
 #include "err.h"
 #include "log.h"
 #include "mem.h"
-#include "utils.h"
 #include "version.h"
 #include "wm.h"
 

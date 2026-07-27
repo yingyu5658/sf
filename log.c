@@ -7,7 +7,6 @@
 #include <time.h>
 
 #include "err.h"
-#include "utils.h"
 
 FILE *log_file = NULL;
 
