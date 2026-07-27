@@ -51,7 +51,7 @@ static fm_info *fm_w_init(terminal *term)
 			    pane_starty, pane_right_startx);
 
 	info->top = 0;
-	info->bottom = pane_height - 1;
+	info->bottom = pane_height;
 
 	info->need_redraw = true;
 	return info;
