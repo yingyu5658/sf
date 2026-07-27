@@ -44,7 +44,6 @@ int main(int argc, char **argv)
 		version();
 
 	int ch;
-	file_list *list;
 	log_init();
 
 	terminal *term = ncurses_init();
