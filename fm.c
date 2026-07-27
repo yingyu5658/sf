@@ -19,23 +19,6 @@
 
 static magic_t g_magic_ctx = NULL;
 
-void magic_init(void)
-{
-	if (!g_magic_ctx) {
-		g_magic_ctx = magic_open(MAGIC_MIME_TYPE | MAGIC_SYMLINK);
-		if (!g_magic_ctx)
-			die("Cannot initialize magic");
-		if (magic_load(g_magic_ctx, NULL) != 0)
-			die("Magic load failed: %s", magic_error(g_magic_ctx));
-	}
-}
-
-void magic_cleanup(void)
-{
-	if (g_magic_ctx)
-		magic_close(g_magic_ctx);
-}
-
 /* Function forward declarations */
 static fm_info *fm_w_init(terminal *term);
 static void fm_file_list_init(file_list *l, int cap);
@@ -333,4 +316,21 @@ void fm_cd_down(fm_info *info)
 	}
 
 	free(next_dir);
+}
+
+void magic_init(void)
+{
+	if (!g_magic_ctx) {
+		g_magic_ctx = magic_open(MAGIC_MIME_TYPE | MAGIC_SYMLINK);
+		if (!g_magic_ctx)
+			die("Cannot initialize magic");
+		if (magic_load(g_magic_ctx, NULL) != 0)
+			die("Magic load failed: %s", magic_error(g_magic_ctx));
+	}
+}
+
+void magic_cleanup(void)
+{
+	if (g_magic_ctx)
+		magic_close(g_magic_ctx);
 }
