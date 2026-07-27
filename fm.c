@@ -102,6 +102,7 @@ file_list *fm_getdir(file_list *list, const char *path)
 	if (new_list->items && new_list->cap > 0) {
 		LOG_WRITE_INFO("Initialize list");
 		memset(new_list->items, 0, new_list->cap * sizeof(file_item));
+		new_list->count = 0;
 	}
 
 	struct dirent *d;

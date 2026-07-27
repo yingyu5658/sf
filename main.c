@@ -67,11 +67,25 @@ int main(int argc, char **argv)
 					 info->cur->items[info->cursor].name);
 				fm_preview_file(info->windows[FM_PANE_RIGHT],
 						next_path);
+			} else {
+				snprintf(next_path, sizeof(next_path), "%s/%s",
+					 info->cwd,
+					 info->cur->items[info->cursor].name);
+				file_list *new_list = info->next;
+				new_list = fm_getdir(new_list, next_path);
+				if (new_list) {
+					info->next = new_list;
+					int right_height =
+					    info->windows[FM_PANE_RIGHT]
+						->height;
+					fm_draw_entries(
+					    info->windows[FM_PANE_RIGHT],
+					    info->next, -1, 0, right_height);
+				}
 			}
 
 			wrefresh(info->windows[FM_PANE_RIGHT]->win);
 			wrefresh(info->windows[FM_PANE_LEFT]->win);
-			refresh();
 		}
 
 		ch = getch();
