@@ -4,6 +4,6 @@
 #include "fm.h"
 #include "wm.h"
 
-void handling_keys(int ch, terminal *t, fm_info *i);
+void handling_keys(int ch, fm_info *i);
 
 #endif /* SF_KEYS_H */
