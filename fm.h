@@ -42,6 +42,7 @@ void fm_getcwd(fm_info *info);
 void fm_draw_entries(window *window, file_list *list, size_t cursor, int top,
 		     int bottom);
 void fm_entries_scroll(fm_info *info, int n);
+void fm_draw_file_stream(window *w, FILE *fp);
 /* void fm_draw_right_window(fm_info *i); */
 
 void fm_cd_up(fm_info *i);
