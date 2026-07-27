@@ -8,6 +8,6 @@
 #define BUILD_DATE __DATE__
 #define GCC_VERSION __VERSION__
 
-void version();
+void version(void);
 
 #endif /* SF_VERSION_H */

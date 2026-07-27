@@ -1,7 +1,7 @@
 #include "./version.h"
 #include <stdio.h>
 #include <stdlib.h>
-void version()
+void version(void)
 {
 	printf(PROGRAM_NAME
 	       " " PROGRAM_VERSION " (built " BUILD_DATE
