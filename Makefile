@@ -1,14 +1,18 @@
 CC=gcc
-CFLAGS=-Wall -Wextra -Wpedantic -g
-LDFLAGS=-lncurses -lmagic
+#CFLAGS=-Wall -Wextra -Wpedantic -g
+#LDFLAGS=-lncurses -lmagic
 
-#CFLAGS = -Wall -Wextra -Wpedantic -g -fsanitize=address
-#LDFLAGS = -lncurses -fsanitize=address
-
+CFLAGS=-Wall -Wextra -Wpedantic -Wstrict-prototypes -Wmissing-prototypes -g
+LDFLAGS=-lncurses -lmagic -fsanitize=address -fsanitize=undefined
+#LDFLAGS=-lncurses -lmagic
 TARGET=sf
 
 SRCS=$(wildcard *.c)
 OBJS=$(SRCS:.c=.o)
+
+TEST_SRC=test/fm_draw_entries.c
+TEST_OBJ=dir.o mem.o err.o log.o
+TEST_BIN=fm_draw_entries
 
 .PHONY: all test clean
 
@@ -20,10 +24,16 @@ $(TARGET): $(OBJS)
 %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
+test: $(TEST_OBJ) $(TEST_SRC)
+	$(CC) $(CFLAGS) $(TEST_SRC) $(TEST_OBJ) -o $(TEST_BIN) $(TESTLDFLAGS)
+	./$(TEST_BIN)
+	@rm -f $(TEST_BIN)
 
-test: $(TARGET)
-	DEBUG=true ./\$<
+debug: $(TARGET)
+	$(CC) $(OBJS) $(LDFLAGS) -O0 -o $@
+	valgrind --tool=memcheck --leak-check=full --show-leak-kinds=all --undef-value-errors=no --log-file=log ./sf
+
 
 clean:
 	rm -f $(OBJS) $(TARGET)
-	rm ./asan.log*
+	rm -f ./asan*
