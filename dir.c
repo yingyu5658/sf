@@ -33,7 +33,6 @@
 #define _GNU_SOURCE
 #include "dir.h"
 #include "log.h"
-#include "mem.h"
 #include <dirent.h>
 #include <stdio.h>
 #include <string.h>

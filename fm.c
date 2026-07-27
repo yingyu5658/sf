@@ -3,7 +3,6 @@
 #include "display.h"
 #include "err.h"
 #include "log.h"
-#include "mem.h"
 #include "wm.h"
 #include <curses.h>
 #include <dirent.h>
