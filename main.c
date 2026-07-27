@@ -19,7 +19,6 @@
 #include "keys.h"
 #include "log.h"
 #include "mem.h"
-#include "stat.h"
 #include "version.h"
 #include "wm.h"
 
