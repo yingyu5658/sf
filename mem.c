@@ -14,3 +14,13 @@ void *xmalloc(size_t size)
 	}
 	return rtn;
 }
+
+void *xrealloc(void *p, size_t size)
+{
+	void *pmem = realloc(p, size);
+
+	if (!pmem)
+		free(p);
+
+	return pmem;
+}

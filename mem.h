@@ -3,6 +3,7 @@
 
 #include <stddef.h>
 
-void* xmalloc(size_t size);
+void *xmalloc(size_t size);
+void *xrealloc(void *p, size_t size);
 
 #endif /* SS_MEM_H */
