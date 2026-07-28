@@ -12,6 +12,7 @@ color_pair_init(void)
 {
 	init_pair(COLOR_PAIR_FM_HL, COLOR_BLACK, COLOR_WHITE);
 	init_pair(COLOR_PAIR_FM_DIR, COLOR_CYAN, COLOR_BLACK);
+	init_pair(COLOR_PAIR_FM_STATUS_BAR, COLOR_BLUE, COLOR_BLACK);
 }
 
 terminal *

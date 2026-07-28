@@ -5,6 +5,7 @@
 #include <linux/limits.h>
 #include <ncurses.h>
 #include <stdbool.h>
+#include <sys/stat.h>
 
 #include "wm.h"
 
@@ -16,6 +17,7 @@
 typedef struct {
 	char name[256];
 	int is_dir;
+	char permission[11];
 } file_item;
 
 typedef struct {
@@ -62,5 +64,6 @@ int open_with_editor(char **argv);
 void magic_init(void);
 void magic_cleanup(void);
 void create_status_bar_win(terminal *t);
-void draw_status_bar(window *bar_win, const char *cwd);
+void draw_status_bar(window *bar_win, const char *cwd, char permission[11]);
+
 #endif /* SF_FM_H */
