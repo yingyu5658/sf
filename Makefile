@@ -14,7 +14,7 @@ TEST_SRC=test/fm_draw_entries.c
 TEST_OBJ=dir.o mem.o err.o log.o
 TEST_BIN=fm_draw_entries
 
-.PHONY: all test clean
+.PHONY: all test clean format
 
 all: $(TARGET)
 
@@ -40,3 +40,6 @@ analyze:
 clean:
 	rm -f $(OBJS) $(TARGET)
 	rm -f ./asan*
+
+format:
+	clang-format -i $(SRCS)
