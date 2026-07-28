@@ -103,7 +103,8 @@ main(int argc, char **argv)
 			}
 		}
 
-		draw_status_bar(term->windows[stat_bar_win_index], info->cwd);
+		draw_status_bar(term->windows[stat_bar_win_index], info->cwd,
+				info->cur->items[info->cursor].permission);
 
 		wrefresh(info->windows[FM_PANE_RIGHT]->win);
 		wrefresh(info->windows[FM_PANE_LEFT]->win);
