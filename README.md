@@ -1,6 +1,6 @@
 # SF
 
-Sf is a minimalist terminal file manager written in C which is inspiratied from [nnn](blob/master/README.md) and [lf](https://github.com/gokcehan/lf/).
+Sf is a minimalist terminal file manager written in C which is inspired by [nnn](blob/master/README.md) and [lf](https://github.com/gokcehan/lf/).
 
 ## Installation
 
