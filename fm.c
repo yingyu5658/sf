@@ -147,6 +147,7 @@ fm_init(terminal *t)
 	info->next = xmalloc(sizeof(file_list));
 	fm_file_list_init(info->cur, 30);
 	fm_file_list_init(info->next, 30);
+	create_status_bar_win(t);
 	return info;
 }
 
@@ -404,4 +405,18 @@ open_with_editor(char **argv)
 	}
 
 	return 0;
+}
+
+void
+create_status_bar_win(terminal *t)
+{
+	wm_create_new_w(t, "status_bar", 1, t->maxx, t->maxy - 1, 0);
+}
+
+void
+draw_status_bar(window *bar_win, const char *cwd)
+{
+	werase(bar_win->win);
+
+	mvwprintw(bar_win->win, bar_win->height - 1, 0, "%s", cwd);
 }
