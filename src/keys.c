@@ -12,7 +12,8 @@
 #include "mem.h"
 #include "wm.h"
 
-void handling_keys(int ch, fm_info *i)
+void
+handling_keys(int ch, fm_info *i)
 {
 	switch (ch) {
 #ifdef KEY_RESIZE
