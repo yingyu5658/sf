@@ -49,7 +49,7 @@ int main(int argc, char **argv)
 	terminal *term = ncurses_init();
 
 	fm_info *info = fm_init(term);
-
+	need_redraw = true;
 	if (argc == 2) {
 		snprintf(info->cwd, sizeof(info->cwd), "%s", argv[1]);
 		path_normalize(info->cwd);
@@ -60,10 +60,9 @@ int main(int argc, char **argv)
 	info->cur = fm_getdir(info->cur, info->cwd);
 	magic_init();
 	char next_path[PATH_MAX];
-
 	timeout(100);
 	while (1) {
-		if (!info->need_redraw)
+		if (!need_redraw)
 			continue;
 
 		fm_draw_entries(info->windows[FM_PANE_LEFT], info->cur,
