@@ -31,7 +31,6 @@ typedef struct {
 	file_list *next;
 	int cursor;
 	window *windows[2];
-	/* int got_next_dir; */
 	char got_dir[PATH_MAX];
 	char cwd[PATH_MAX];
 	int top, bottom;
