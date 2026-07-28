@@ -35,7 +35,8 @@ typedef struct {
 void color_pair_init(void);
 terminal *ncurses_init(void);
 
-static inline WINDOW *get_root_win(const terminal *t)
+static inline WINDOW *
+get_root_win(const terminal *t)
 {
 	if (!t) {
 		log_write(LOG_ERR, "get_root_win: terminal is NULL");
