@@ -10,7 +10,8 @@
 
 FILE *log_file = NULL;
 
-void log_init(void)
+void
+log_init(void)
 {
 	log_file = fopen(LOG_FILEPATH, "a");
 
@@ -19,7 +20,8 @@ void log_init(void)
 	}
 }
 
-void log_write(log_level level, const char *fmt, ...)
+void
+log_write(log_level level, const char *fmt, ...)
 {
 	char *level_str;
 
@@ -49,7 +51,8 @@ void log_write(log_level level, const char *fmt, ...)
 	fflush(log_file);
 }
 
-void log_end(FILE *log_file)
+void
+log_end(FILE *log_file)
 {
 	if (log_file) {
 		fclose(log_file);
