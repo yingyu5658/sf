@@ -8,6 +8,8 @@
 #include "log.h"
 #include "mem.h"
 
+#define COLOR_PAIR_FM_HL 1
+#define COLOR_PAIR_FM_DIR 2
 
 #define STAT_INFO_WIDTH 15
 #define BAR_LABEL_WIDTH 7
