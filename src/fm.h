@@ -45,8 +45,6 @@ extern bool need_redraw;
 #define ENV_EDITOR 1
 #define ENV_SF 2
 
-static char *enveditor;
-
 file_list *fm_getdir(file_list *list, const char *path);
 fm_info *fm_init(terminal *t);
 void fm_getcwd(fm_info *info);
