@@ -39,5 +39,5 @@ void handling_keys(int ch, fm_info *i)
 		return;
 	}
 
-	i->need_redraw = true;
+	need_redraw = true;
 }
