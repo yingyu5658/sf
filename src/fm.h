@@ -63,5 +63,6 @@ void magic_init(void);
 void magic_cleanup(void);
 void create_status_bar_win(terminal *t);
 void draw_status_bar(window *bar_win, const char *cwd, char permission[11]);
+void get_permission(mode_t mode, char *str);
 
 #endif /* SF_FM_H */
