@@ -22,7 +22,8 @@
 #include "version.h"
 #include "wm.h"
 
-static void path_normalize(char *path)
+static void
+path_normalize(char *path)
 {
 	if (!path)
 		return;
