@@ -66,7 +66,7 @@ main(int argc, char **argv)
 	info->cur = fm_getdir(info->cur, info->cwd);
 	magic_init();
 	char next_path[PATH_MAX];
-	timeout(100);
+	refresh();
 	while (1) {
 		if (need_redraw) {
 
