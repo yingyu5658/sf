@@ -26,6 +26,7 @@ static char *const envs[] = {"SHELL", "EDITOR", "SF"};
 static char last_preview_path[PATH_MAX] = "";
 bool need_redraw = true;
 
+char *enveditor = "vi";
 /* Function forward declarations */
 static fm_info *fm_w_init(terminal *term);
 static void fm_file_list_init(file_list *l, int cap);
