@@ -318,6 +318,9 @@ fm_entries_scroll(fm_info *info, int n)
 	if (!info)
 		return;
 
+	if (info->cur->count == 0)
+		return;
+
 	info->cursor += n;
 
 	if (info->cursor < 0)
