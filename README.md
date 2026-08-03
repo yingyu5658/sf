@@ -17,3 +17,7 @@ Dependencies:
 ```bash
 $ sudo make install
 ```
+
+## Contributing
+
+Contributions are welcome, please see the [CONTRIBUTING.md](./CONTRIBUTING.md).
