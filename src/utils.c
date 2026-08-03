@@ -30,7 +30,7 @@ get_input(const char *prompt, char *buf)
 		} else if (ch == 27) {
 			werase(status_window->win);
 			curs_set(0);
-			return 0;
+			return -1;
 		} else if (ch == KEY_ENTER || ch == '\n' || ch == '\r') {
 			if (i < PATH_MAX) {
 				buf[++i] = '\0';
