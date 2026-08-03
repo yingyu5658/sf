@@ -17,6 +17,7 @@ get_input(const char *prompt, char *buf)
 	werase(status_window->win);
 	mvwprintw(status_window->win, 0, 0, "%s", prompt);
 	wrefresh(status_window->win);
+
 	while ((ch = getch())) {
 		werase(status_window->win);
 
@@ -39,12 +40,12 @@ get_input(const char *prompt, char *buf)
 			} else {
 				return -1;
 			}
+		} else {
+			continue;
 		}
 
 		mvwprintw(status_window->win, 0, 0, "%s%s", prompt, buf);
 		wrefresh(status_window->win);
-
-		LOG_WRITE_INFO("%s", buf);
 	}
 
 	curs_set(0);
