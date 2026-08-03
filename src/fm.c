@@ -291,6 +291,10 @@ fm_draw_entries(window *window, file_list *list, size_t cursor, int top,
 
 	wclear(window->win);
 
+	if (list->count == 0) {
+		mvwprintw(window->win, 0, 0, "Empty");
+	}
+
 	for (int i = top; i < bottom && (size_t)i < list->count; i++) {
 		int y = i - top;
 
