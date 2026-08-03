@@ -60,6 +60,9 @@ handling_keys(int ch, fm_info *i)
 			return;
 		}
 		break;
+	case '+':
+		new_dir(i);
+		break;
 	default:
 		return;
 	}

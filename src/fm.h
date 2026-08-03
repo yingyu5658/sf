@@ -45,6 +45,7 @@ extern bool need_redraw;
 #define ENV_EDITOR 1
 #define ENV_SF 2
 
+extern char *enveditor;
 extern window *status_window;
 
 file_list *fm_getdir(file_list *list, const char *path);
@@ -66,5 +67,7 @@ void magic_cleanup(void);
 void create_status_bar_win(terminal *t);
 void draw_status_bar(window *bar_win, const char *cwd, char permission[11]);
 void get_permission(mode_t mode, char *str);
+
+int new_dir(fm_info *info);
 
 #endif /* SF_FM_H */
