@@ -14,6 +14,9 @@ get_input(const char *prompt, char *buf)
 	int i = 0;
 	curs_set(1);
 
+	werase(status_window->win);
+	mvwprintw(status_window->win, 0, 0, "%s", prompt);
+	wrefresh(status_window->win);
 	while ((ch = getch())) {
 		werase(status_window->win);
 
