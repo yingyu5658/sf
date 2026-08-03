@@ -2,6 +2,7 @@
 #include "fm.h"
 #include "display.h"
 #include "err.h"
+#include "icon.h"
 #include "log.h"
 #include "process.h"
 #include "utils.h"
@@ -323,18 +324,23 @@ fm_draw_entries(window *window, file_list *list, size_t cursor, int top,
 
 	for (int i = top; i < bottom && (size_t)i < list->count; i++) {
 		int y = i - top;
-
 		int color = 0;
-		if ((size_t)i == cursor)
+
+		const char *icon =
+		    get_file_icon(list->items[i].name, list->items[i].is_dir);
+
+		if ((size_t)i == cursor) {
 			color = COLOR_PAIR_FM_HL;
-		else if (list->items[i].is_dir)
+		} else if (list->items[i].is_dir) {
 			color = COLOR_PAIR_FM_DIR;
+		}
 
 		if (color != 0) {
 			wattron(window->win, COLOR_PAIR(color));
 		}
 
-		mvwprintw(window->win, y, 0, "%s", list->items[i].name);
+		mvwprintw(window->win, y, 0, "%s %s", icon,
+			  list->items[i].name);
 
 		if (color != 0) {
 			wattroff(window->win, COLOR_PAIR(color));

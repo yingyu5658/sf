@@ -1,6 +1,7 @@
 #include "display.h"
 
 #include <curses.h>
+#include <locale.h>
 
 #include "err.h"
 #include "log.h"
@@ -18,6 +19,7 @@ color_pair_init(void)
 terminal *
 ncurses_init(void)
 {
+	setlocale(LC_ALL, "");
 	initscr();
 	raw();
 	curs_set(0);
