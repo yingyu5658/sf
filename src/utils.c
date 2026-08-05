@@ -48,3 +48,16 @@ get_input(const char *prompt, char *buf, size_t len)
 
 	return 0;
 }
+
+bool
+y_or_n(const char *prompt)
+{
+	int ch;
+
+	werase(status_window->win);
+	mvwprintw(status_window->win, 0, 0, "%s (y or n)", prompt);
+	wrefresh(status_window->win);
+	ch = getch();
+
+	return ch == 'y';
+}
