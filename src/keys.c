@@ -85,9 +85,8 @@ handling_keys(int ch, fm_info *i)
 
 			char *argv[] = {enveditor, filepath, NULL};
 			open_with_editor(argv);
-			break;
 		} else {
-			return;
+			fm_cd_down(i);
 		}
 		break;
 	case '+':
