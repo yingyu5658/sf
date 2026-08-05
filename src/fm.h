@@ -70,5 +70,7 @@ void get_permission(mode_t mode, char *str);
 
 int new_dir(fm_info *info);
 
+int fm_rename(fm_info *info);
 int fm_rm(const char *path);
+
 #endif /* SF_FM_H */
