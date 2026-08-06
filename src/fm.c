@@ -107,8 +107,10 @@ fm_getcwd(fm_info *info)
 static void
 fm_file_items_realloc(file_list *l)
 {
+	if (!l)
+		return;
+
 	l->cap *= 2;
-	l->items = realloc(l->items, sizeof(file_item) * l->cap);
 	l->items = xrealloc(l->items, sizeof(file_item) * l->cap);
 }
 
