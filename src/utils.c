@@ -1,4 +1,5 @@
 #include "utils.h"
+#include "err.h"
 #include "fm.h"
 #include "log.h"
 #include <limits.h>
@@ -60,4 +61,20 @@ y_or_n(const char *prompt)
 	ch = getch();
 
 	return ch == 'y';
+}
+
+int
+xsnprintf(char *str, size_t size, const char *restrict format, ...)
+{
+	va_list ap;
+	va_start(ap, format);
+
+	size_t len = vsnprintf(str, size, format, ap);
+	if (len >= size) {
+		die("Length of items error");
+	}
+
+	va_end(ap);
+
+	return SF_OK;
 }
